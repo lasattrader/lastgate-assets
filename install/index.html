@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LASTGATE Engage — Add the Engagement System to your Discord</title>
+<meta name="description" content="Free Crypto Twitter engagement system for Discord communities: members earn points for quality engagement and spend them to submit their own tweets. Community owners submit free.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LASTGATE Engage — Engagement System for Discord">
+<meta property="og:description" content="A private room. One key. Add the free engagement system to your community: quality engagement earns points, points put your tweet in the queue.">
+<meta property="og:image" content="https://lasattrader.github.io/lastgate-assets/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LASTGATE Engage — Engagement System for Discord">
+<meta name="twitter:description" content="A private room. One key. Free engagement points for your community — owners submit free, members start with 50 points.">
+<meta name="twitter:image" content="https://lasattrader.github.io/lastgate-assets/og-card.png">
+<style>
+  :root{
+    --bg:#070708; --panel:#101013; --panel-2:#15151a; --line:#26262e;
+    --text:#f4f4f6; --muted:#a7a7b3; --red:#e01020; --red-dark:#8f0a16;
+    --silver:#d8d8e0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgba(224,16,32,.22), transparent 60%),
+      radial-gradient(700px 500px at -10% 30%, rgba(224,16,32,.10), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+  }
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px 72px}
+  header{padding:28px 0 8px;display:flex;align-items:center;gap:14px}
+  .gate{width:44px;height:44px;flex:0 0 auto;position:relative}
+  .gate::before,.gate::after{
+    content:"";position:absolute;top:0;width:15px;height:44px;
+    background:linear-gradient(160deg,#f2f2f5,#9a9aa6 55%,#55555f);
+    clip-path:polygon(0 0,100% 12%,100% 100%,0 88%);
+  }
+  .gate::before{left:0}
+  .gate::after{right:0;transform:scaleX(-1)}
+  .gate i{
+    position:absolute;left:50%;top:3px;width:4px;height:38px;margin-left:-2px;
+    background:var(--red);box-shadow:0 0 14px 3px rgba(224,16,32,.75);
+  }
+  .brand{font-weight:800;letter-spacing:.14em;font-size:15px}
+  .brand b{color:var(--red)}
+  .brand small{display:block;letter-spacing:.28em;font-size:10px;color:var(--muted);font-weight:600}
+  .hero{padding:56px 0 40px;text-align:left;position:relative}
+  .kicker{color:var(--red);font-weight:800;letter-spacing:.3em;font-size:12px;text-transform:uppercase}
+  h1{
+    font-size:clamp(38px,7vw,72px);line-height:1.02;font-weight:900;
+    text-transform:uppercase;letter-spacing:.01em;margin:14px 0 18px;
+  }
+  h1 .red{color:var(--red)}
+  .lede{font-size:clamp(16px,2.4vw,20px);color:var(--silver);max-width:680px}
+  .lede strong{color:#fff}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:30px}
+  .cta{
+    display:inline-block;background:linear-gradient(180deg,#f51d2e,var(--red-dark));
+    color:#fff;text-decoration:none;font-weight:800;font-size:18px;
+    padding:16px 30px;border-radius:12px;letter-spacing:.02em;
+    box-shadow:0 10px 34px rgba(224,16,32,.35), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .cta:hover{filter:brightness(1.12)}
+  .cta-note{color:var(--muted);font-size:14px}
+  .seam{height:2px;margin:44px 0;background:linear-gradient(90deg,transparent,var(--red),transparent);opacity:.7}
+  h2{font-size:clamp(24px,4vw,34px);font-weight:900;text-transform:uppercase;letter-spacing:.02em;margin-bottom:8px}
+  h2 .red{color:var(--red)}
+  .sub{color:var(--muted);max-width:720px;margin-bottom:26px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .step,.card{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:16px;padding:24px;
+  }
+  .num{
+    width:40px;height:40px;border-radius:10px;display:grid;place-items:center;
+    background:rgba(224,16,32,.14);color:var(--red);font-weight:900;font-size:19px;
+    border:1px solid rgba(224,16,32,.45);margin-bottom:14px;
+  }
+  .step h3,.card h3{font-size:18px;margin-bottom:8px}
+  .step p,.card p{color:var(--muted);font-size:15px}
+  code{
+    background:#000;border:1px solid var(--line);border-radius:6px;
+    padding:1px 7px;color:#fff;font-family:Consolas,Menlo,monospace;font-size:.92em;
+  }
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card .icon{font-size:26px;margin-bottom:10px}
+  .card strong{color:#fff}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  th,td{padding:13px 18px;text-align:left;font-size:15px}
+  th{background:#1a1a20;text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--muted)}
+  td{border-top:1px solid var(--line);color:var(--silver)}
+  td.pts{color:#fff;font-weight:800;white-space:nowrap}
+  .owner{
+    border:1px solid rgba(224,16,32,.5);border-radius:16px;padding:26px;
+    background:linear-gradient(120deg,rgba(224,16,32,.14),rgba(224,16,32,.03) 55%),var(--panel);
+    display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;
+  }
+  .owner h3{font-size:22px;margin-bottom:6px}
+  .owner p{color:var(--muted);max-width:620px}
+  footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+  footer a{color:var(--silver)}
+  @media (max-width:560px){ .hero{padding-top:36px} .cta{width:100%;text-align:center} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="gate" aria-hidden="true"><i></i></div>
+    <div class="brand">LAST<b>GATE</b><small>ENGAGE</small></div>
+  </header>
+
+  <section class="hero">
+    <div class="kicker">Crypto Twitter Engagement System</div>
+    <h1>Your community.<br>Real engagement.<br><span class="red">One key.</span></h1>
+    <p class="lede">
+      Add the <strong>free LASTGATE Engage bot</strong> to your Discord server.
+      Members earn points for <strong>quality engagement</strong> on community
+      tweets — then spend those points to put <strong>their own tweet</strong>
+      in the queue. The more communities join, the more engagement every
+      member's tweet receives.
+    </p>
+    <div class="cta-row">
+      <a class="cta" href="https://discord.com/oauth2/authorize?client_id=1583970726527115326&amp;permissions=2147575808&amp;integration_type=0&amp;scope=bot+applications.commands">➕ Add to Discord — Free</a>
+      <span class="cta-note">Free forever · No paid API · 1-minute setup</span>
+    </div>
+  </section>
+
+  <div class="seam"></div>
+
+  <section>
+    <h2>Live in <span class="red">3 steps</span></h2>
+    <p class="sub">No configuration files, no paid services, no passwords. Your server gets its own points, queue and leaderboard — fully isolated from every other community.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Add the bot</h3>
+        <p>Click <strong>Add to Discord</strong> above and pick your server. The bot asks only for the permissions it needs to post the panel and run its buttons.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Post the panel</h3>
+        <p>Run <code>/setup-panel</code> in the channel where the system should live. The engagement panel appears and stays pinned there.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Members start earning</h3>
+        <p>Each member verifies their X account once with a ready-made tweet, receives <strong>50 free starter points</strong>, and starts engaging and submitting right away.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="seam"></div>
+
+  <section>
+    <h2>How it <span class="red">works</span></h2>
+    <p class="sub">Everything happens in one place — the 🎯 Claim Points screen. Open to all members, no NFT key required.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">✅</div>
+        <h3>Verify X once</h3>
+        <p>Members post a ready-made verification tweet (LASTGATE card included) and paste the link back. No password is ever asked for. Verifying grants <strong>50 free starter points</strong>.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🎯</div>
+        <h3>Earn with quality</h3>
+        <p>Pick a tweet from the queue, engage on X, tap the action you did. Fitting comments and quotes earn more than weak ones — spam and duplicates earn nothing.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🚀</div>
+        <h3>Submit your tweet</h3>
+        <p>Spend <strong>25 points</strong> to put your own tweet in the queue and let the community engage with it. Links stay active longer while your community is small.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🛡️</div>
+        <h3>Safe by design</h3>
+        <p>Hourly pacing caps and mandatory rest breaks protect members from shadowban risk. False claims are reversed with a penalty, and admins can audit claims at any time.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="seam"></div>
+
+  <section>
+    <h2>Points <span class="red">table</span></h2>
+    <p class="sub">Quality pays. A thoughtful comment is worth three likes; a fitting quote is the highest-value action in the system.</p>
+    <table>
+      <tr><th>Action</th><th>Points</th></tr>
+      <tr><td>👤 Follow</td><td class="pts">2 pts</td></tr>
+      <tr><td>❤️ Like</td><td class="pts">1 pt</td></tr>
+      <tr><td>🔁 Repost</td><td class="pts">2 pts</td></tr>
+      <tr><td>💬 Quality comment · weak comment</td><td class="pts">3 pts · 1 pt</td></tr>
+      <tr><td>🗣️ Quality quote · weak quote</td><td class="pts">4 pts · 2 pts</td></tr>
+      <tr><td>🚫 Spam / duplicate</td><td class="pts">0 pts</td></tr>
+      <tr><td>🎁 Starter grant on X verification</td><td class="pts">50 pts</td></tr>
+      <tr><td>🚀 Submit your own tweet</td><td class="pts">25 pts</td></tr>
+    </table>
+  </section>
+
+  <div class="seam"></div>
+
+  <section class="owner">
+    <div>
+      <h3>👑 Community owners submit free</h3>
+      <p>
+        As the server owner, your submissions are always free — no engaging,
+        no points, no cooldown. Received a founder code from LASTGATE?
+        Run <code>/claim-founder</code> inside your server to activate your
+        founder grant. Then share this page with your community: every new
+        member means more engagement for everyone's tweets.
+      </p>
+    </div>
+    <a class="cta" href="https://discord.com/oauth2/authorize?client_id=1583970726527115326&amp;permissions=2147575808&amp;integration_type=0&amp;scope=bot+applications.commands">➕ Add to Discord</a>
+  </section>
+
+  <footer>
+    <span>LASTGATE — A private room. One key.</span>
+    <span>
+      <a href="https://discord.gg/r8QTTveYw">Join the LASTGATE Discord</a> ·
+      <a href="https://x.com/0XLastGate">Follow @0XLastGate</a>
+    </span>
+  </footer>
+
+</div>
+</body>
+</html>
